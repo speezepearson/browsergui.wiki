@@ -1,0 +1,35 @@
+- [...create a GUI?](#create-a-gui)
+- [...start serving a GUI?](#start-serving-a-gui)
+- [...stop serving a GUI?](#stop-serving-a-gui)
+- [...add/remove elements?](#addremove-elements)
+- [...change a GUI's title?](#change-a-guis-title)
+
+...create a GUI?
+----------------
+
+Just instantiate `GUI`, passing in any number of `Element`s and, optionally, a title (which will be the title of the browser page). For example:
+```python
+GUI(Text("Hello,"), Text(" world!"), title="hello")
+```
+
+...start serving a GUI?
+-----------------------
+
+`gui.run()` will start a server on some port, open a browser tab pointed at that port, and block until either (a) you hit `Ctrl-C`, or (b) `gui.stop_running()` is called. (You can control which port it runs on, prevent it from opening a browser tab, and other stuff; see the documentation for options.)
+
+...stop serving a GUI?
+-----------------------
+
+`gui.stop_running()` will kill the server that `gui.run()` started, unblocking the thread that called `gui.run()`.
+
+...add/remove elements?
+-----------------------
+
+`gui.body` is a [mutable sequence][mutable-sequence] of elements, which means that it supports pretty much any operation you'd perform on a list (e.g. append, insert, get/set/delete indices).
+
+[mutable-sequence]: https://docs.python.org/2/library/collections.html#collections-abstract-base-classes
+
+...change a GUI's title?
+------------------------
+
+`gui.title = "new title"`
