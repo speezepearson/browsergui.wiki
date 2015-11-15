@@ -3,6 +3,7 @@
 - [...stop serving a GUI?](#stop-serving-a-gui)
 - [...add/remove elements?](#addremove-elements)
 - [...change a GUI's title?](#change-a-guis-title)
+- [...define my own kinds of element?](#define-my-own-kinds-of-element)
 
 ...create a GUI?
 ----------------
@@ -41,3 +42,9 @@ del gui.body[0]
 ------------------------
 
 `gui.title = "new title"`
+
+
+...define my own kinds of element?
+----------------------------------
+
+This one's a little lengthy, so I broke it out into [[its own page|Defining-Elements]]. Rest assured, though, it's pretty straightforward if you know HTML and the basics of the DOM API (e.g. `appendChild`, `setAttribute`).
