@@ -20,12 +20,20 @@ GUI(Text("Hello,"), Text(" world!"), title="hello")
 ...stop serving a GUI?
 -----------------------
 
-`gui.stop_running()` will kill the server that `gui.run()` started, unblocking the thread that called `gui.run()`.
+`gui.stop_running()` will kill the server that `gui.run()` started, unblocking the thread that called `gui.run()`. It will also try to close the browser window, but some browsers don't cooperate (some security concern about scripts closing windows they didn't open), so your mileage may vary.
 
 ...add/remove elements?
 -----------------------
 
 `gui.body` is a [mutable sequence][mutable-sequence] of elements, which means that it supports pretty much any operation you'd perform on a list (e.g. append, insert, get/set/delete indices).
+
+Some examples:
+```python
+gui.body.append(elem)
+assert gui.body[gui.body.index(elem)] is elem
+gui.body[gui.body.index(elem)] = elem2
+del gui.body[0]
+```
 
 [mutable-sequence]: https://docs.python.org/2/library/collections.html#collections-abstract-base-classes
 
