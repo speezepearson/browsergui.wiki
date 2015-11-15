@@ -40,7 +40,7 @@ I recently overhauled the event-handling framework, and still have to document i
 
 
 Example
--------# 
+-------
 
 Using what we know so far, let's implement a List element.
 
