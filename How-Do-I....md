@@ -30,8 +30,8 @@ GUI(Text("Hello,"), Text(" world!"), title="hello")
 Some examples:
 ```python
 gui.body.append(elem)
-assert gui.body[gui.body.index(elem)] is elem
 gui.body[gui.body.index(elem)] = elem2
+gui.body.extend([Text('a'), Text('b'), Text('c')])
 del gui.body[0]
 ```
 
