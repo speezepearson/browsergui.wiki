@@ -1,10 +1,6 @@
 To illuminate how this package works, I'll think out loud as I construct a very simple GUI.
 
-I want a GUI that will add two user-submitted numbers, and show the user the result. The interface should look like this (imagine, if you will, that the box-looking things are text fields):
-
-> `|___3___| + |___4.2___| = 7.2`
-
-As the user changes the text-field values, the answer updates automatically. If the user enters anything other than a number, the result should say `(parse error)` instead.
+I want a GUI that will add two user-submitted numbers, and show the user the result. As the user changes the text-field values, the answer should update automatically, and if it can't parse the numbers, the result is replaced with an error message. It will look like [this](http://jsfiddle.net/ekydw3q4/).
 
 
 Concepts
