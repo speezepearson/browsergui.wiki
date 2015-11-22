@@ -46,6 +46,8 @@ Implementation
    lhs.change_callback = rhs.change_callback = update_result
    ```
 
+   (We could instead decorate `update_result` with `@lhs.def_change_callback` and `@rhs.def_change_callback` for arguably-prettier code.)
+
 4. Create a GUI with all the pieces laid out the way I want, and run it.
 
    ```python
@@ -65,6 +67,8 @@ lhs = TextField()
 rhs = TextField()
 result = Text('')
 
+@lhs.def_change_callback
+@rhs.def_change_callback
 def update_result():
   x = lhs.value
   y = rhs.value
@@ -72,8 +76,6 @@ def update_result():
     result.text = float(x) + float(y)
   except ValueError:
     result.text = '(parse error)'
-
-lhs.change_callback = rhs.change_callback = update_result
 
 gui = GUI(lhs, Text(" + "), rhs, Text(" = "), result)
 gui.run()
