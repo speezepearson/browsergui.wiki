@@ -31,7 +31,7 @@ After modifying an element's tag, the element's `mark_dirty()` method should be 
 Styling
 -------
 
-If you want to do CSS stuff, use the Element's `styles` attribute. `e.styles` is a dict-like object that, when modified, will modify the HTML tag and mark the tag as dirty.
+If you want to do CSS stuff, use the Element's `css` attribute. `e.css` is a dict-like object that, when modified, will modify the HTML tag and mark the tag as dirty.
 
 Event-Handling
 --------------
