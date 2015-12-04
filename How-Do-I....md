@@ -23,6 +23,13 @@ GUI(Text("Hello,"), Text(" world!"), title="hello")
 
 `gui.stop_running()` will kill the server that `gui.run()` started, unblocking the thread that called `gui.run()`. It will also try to close the browser window, but some browsers don't cooperate (some security concern about scripts closing windows they didn't open), so your mileage may vary.
 
+If you want your GUI to have a "quit" button, just make a `Button` whose callback is `gui.stop_running`. For example:
+```python
+gui = GUI()
+gui.body.append(Button('Quit', callback=gui.stop_running))
+gui.run()
+```
+
 ...add/remove elements?
 -----------------------
 
